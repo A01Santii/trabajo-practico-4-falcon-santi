@@ -1,9 +1,12 @@
 import express from "express";
 import sequelize from "./src/config/database.js";
+import Movie from "./src/models/movie.model.js";
+import movieRoutes from "./src/routes/movie.routes.js";
 
 const app = express();
 
 app.use(express.json());
+app.use("/api/movies", movieRoutes);
 
 app.get("/", (req, res) => {
     res.send("API de películas funcionando");
@@ -23,3 +26,6 @@ sequelize.authenticate()
         });
 
     })
+    .catch((error) => {
+        console.error("Error al conectar con la base de datos:", error);
+    });
